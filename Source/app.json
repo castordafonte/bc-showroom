@@ -1,0 +1,34 @@
+{
+  "id": "4f1c2a7e-9b3d-4e65-a8c1-6d2f0b7e5a31",
+  "name": "Showroom – Demo Data Generator for BC",
+  "publisher": "Castor Dafonte",
+  "version": "28.0.0.4",
+  "brief": "Generate realistic demo data for any Business Central extension, with or without AI.",
+  "description": "Showroom reads the tables and fields of any installed extension, lets you choose how many records you want per table and generates demo data in Business Central, or exports a JSON template and the instructions for your AI coding assistant to fill it in with data that fits the use case of the extension.",
+  "privacyStatement": "https://github.com/castordafonte/bc-showroom",
+  "EULA": "https://github.com/castordafonte/bc-showroom/blob/main/LICENSE",
+  "help": "https://github.com/castordafonte/bc-showroom",
+  "url": "https://github.com/castordafonte/bc-showroom",
+  "logo": "logo/logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "28.0.0.0",
+  "application": "28.0.0.0",
+  "idRanges": [
+    {
+      "from": 88900,
+      "to": 88999
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "17.0",
+  "features": [
+    "NoImplicitWith",
+    "TranslationFile"
+  ],
+  "contextSensitiveHelpUrl": "https://github.com/castordafonte/bc-showroom"
+}

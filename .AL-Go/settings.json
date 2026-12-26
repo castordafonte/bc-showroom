@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.0/.Modules/settings.schema.json",
+  "repoVersion": "28.0",
+  "country": "w1",
+  "appFolders": [
+    "Source"
+  ],
+  "testFolders": [],
+  "bcptTestFolders": []
+}
