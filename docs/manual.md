@@ -1,4 +1,4 @@
-# Showroom: user manual
+# Showroom – Demo Data Generator for BC: user manual
 
 Showroom creates demo data for any Business Central extension. Its main feature is **AI import**: your AI coding assistant reads the source code of the extension, writes data that makes sense for the business, and you import it. Use it in a sandbox or test company.
 
