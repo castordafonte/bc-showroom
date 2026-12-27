@@ -2,7 +2,9 @@
 
 Showroom is an open-source application for Business Central that **fills the tables of any extension with demo data, without writing code**. Choose an installed extension, review its tables, say how many records you want in each one and either generate the data right away in Business Central or let your AI coding assistant write data that fits the use case of the extension. Showroom is completely free and open-source, distributed under the MIT license. Anyone can contribute or share ideas for its development on GitHub.
 
-**[Manual de uso](docs/manual.md)**
+> **AI import is the core of Showroom.** Export a template and the instructions, let your AI coding assistant write realistic demo data for your extension from your source code, and import the result back into Business Central.
+
+**[User manual](docs/manual.md)**
 
 ---
 

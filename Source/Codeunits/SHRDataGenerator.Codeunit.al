@@ -297,9 +297,11 @@ codeunit 88901 "SHR Data Generator"
             exit;
         FldRef := RecRef.Field(ShowroomField."Field No.");
         OldValue := FldRef.Value();
-        if HasRelation(ShowroomField) and not RelatedValueExists(ShowroomField, ValueText) then
-            ErrorText := StrSubstNo(ValueNotInRelatedErr, ValueText, ShowroomField."Related Table Name")
-        else begin
+        // AL evaluates both sides of "and", so the related table is only read when the field has one.
+        if HasRelation(ShowroomField) then
+            if not RelatedValueExists(ShowroomField, ValueText) then
+                ErrorText := StrSubstNo(ValueNotInRelatedErr, ValueText, ShowroomField."Related Table Name");
+        if ErrorText = '' then begin
             if TrySetValueFromText(FldRef, ValueText, Validate) then
                 exit;
             ErrorText := GetLastErrorText();
@@ -309,6 +311,20 @@ codeunit 88901 "SHR Data Generator"
             FillRelatedField(RecRef, ShowroomField, Validate)
         else
             LogFailure(ShowroomField, ValueText, ErrorText);
+    end;
+
+    /// <summary>
+    /// Fills a blank field that refers to another table with an existing record of that table. Other fields are left as they are.
+    /// </summary>
+    procedure FillBlankRelation(var RecRef: RecordRef; ShowroomField: Record "SHR Showroom Field"; Validate: Boolean)
+    var
+        FldRef: FieldRef;
+    begin
+        if not HasRelation(ShowroomField) then
+            exit;
+        FldRef := RecRef.Field(ShowroomField."Field No.");
+        if IsBlank(FldRef) then
+            FillRelatedField(RecRef, ShowroomField, Validate);
     end;
 
     /// <summary>

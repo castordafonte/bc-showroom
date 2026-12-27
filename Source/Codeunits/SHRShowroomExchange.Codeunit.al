@@ -340,7 +340,10 @@ codeunit 88902 "SHR Showroom Exchange"
                     // Primary key fields are never validated: their OnValidate often checks number series or forbids manual numbers.
                     // Only the values written by the AI fall back to an existing related record; fixed and listed values are logged.
                     DataGenerator.ApplyTextValue(RecRef, ShowroomField, ValueText, Showroom."Validate Fields" and not ShowroomField."In Primary Key", Showroom."Fill Missing Relations" and (ShowroomField.Rule = ShowroomField.Rule::Auto));
-            end;
+            end else
+                // The instructions ask to leave out the references to standard tables that are unknown to the writer of the file.
+                if not HasValue and Showroom."Fill Missing Relations" and (ShowroomField.Rule = ShowroomField.Rule::Auto) and not ShowroomField."In Primary Key" and RecRef.FieldExist(ShowroomField."Field No.") then
+                    DataGenerator.FillBlankRelation(RecRef, ShowroomField, Showroom."Validate Fields");
         until ShowroomField.Next() = 0;
     end;
 

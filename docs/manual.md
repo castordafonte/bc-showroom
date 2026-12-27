@@ -1,44 +1,59 @@
-# Showroom: manual de uso
+# Showroom: user manual
 
-Showroom genera datos de demo para cualquier extensión leyendo sus metadatos. Úsalo en un sandbox o empresa de pruebas. Las capturas son de Business Central 29 con CRONUS.
+Showroom creates demo data for any Business Central extension. Its main feature is **AI import**: your AI coding assistant reads the source code of the extension, writes data that makes sense for the business, and you import it. Use it in a sandbox or test company.
 
-## 1. Crear una demo
-Busca **Demos Showroom** y elige **Crear con el asistente**.
+The example is **Equipment Rental Sample**, a small extension for a construction equipment rental company: rental setup, equipment categories, equipment and rental contracts.
 
-![Lista vacía](img/vacio.jpg)
+## 1. Create a showroom
 
-![Bienvenida](img/bienvenida.jpg)
+Search for **Showroom Demos** and choose to create one with the wizard.
 
-Elige la extensión instalada.
+![Welcome](img/welcome.jpg)
 
-![Elegir extensión](img/extension.jpg)
+Choose the installed extension.
 
-Describe el caso de uso y ajusta fechas e importes.
+![Choose the extension](img/extension.jpg)
 
-![Describir](img/describir.jpg)
+Describe the business scenario. This text guides the assistant.
 
-Revisa las tablas propuestas y cuántos registros quieres en cada una.
+![Use case](img/describe.jpg)
 
-![Tablas](img/tablas.jpg)
+Review the tables of the extension and how many records you want in each one.
 
-## 2. Generar los datos
-Tienes dos opciones: descargar la plantilla y las instrucciones para tu asistente de IA (recomendada para datos realistas) o generar datos básicos en el momento.
+![Tables](img/tables.jpg)
 
-![Opciones de generación](img/generar.jpg)
+Keep **Download the template and the AI instructions** and choose **Finish**.
 
-![Confirmación](img/confirmar.jpg)
+![Generation options](img/generate.jpg)
 
-## 3. Revisar el resultado
-Si algún campo no se pudo rellenar, Showroom lo indica y guarda el motivo en el **Registro de generación**.
+## 2. Ask your AI assistant
 
-![Resultado](img/resultado.jpg)
+From the showroom, **Generate with AI** shows the whole process: export `showroom-data.json` and `showroom-prompt.md`, and save both in the root folder of the AL project of the extension. Business Central sends nothing to any AI service.
 
-![Registro de generación](img/registro.jpg)
+![Generate with AI](img/ai.jpg)
 
-![Lista con totales](img/lista.jpg)
+Open your AI coding assistant in that project and ask:
 
-Desde la ficha puedes regenerar, editar paso a paso o usar **Resultados > Eliminar datos generados**.
+> Follow the instructions in showroom-prompt.md
 
-![Ficha](img/ficha.jpg)
+It reads the source code and fills in the records: equipment with its category and daily rate, contracts with valid dates and rates that match the equipment.
 
-Los registros de tablas hijas cuelgan de los creados en la misma ejecución; si no los hay, de registros existentes. Genera solo en entornos de prueba.
+## 3. Import the data
+
+Choose **Import Data** and select the completed `showroom-data.json`.
+
+![Import result](img/result.jpg)
+
+References to standard tables that the file leaves out, such as the customer of a contract, are filled with existing records.
+
+![Equipment categories](img/categories.jpg)
+
+![Rental equipment](img/equipment.jpg)
+
+![Rental contracts](img/contracts.jpg)
+
+## 4. Manage the showroom
+
+**Results > Generation Log** explains any value that could not be written, and **Results > Delete Generated Data** removes what the showroom created. **Generate Basic Data (No AI)** fills simple tables without an assistant.
+
+![Showroom card](img/card.jpg)
