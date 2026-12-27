@@ -41,4 +41,4 @@ Desde la ficha puedes regenerar, editar paso a paso o usar **Resultados > Elimin
 
 ![Ficha](img/ficha.jpg)
 
-Los registros generados para tablas hijas pueden colgar de registros que ya existían. Genera solo en entornos de prueba.
+Los registros de tablas hijas cuelgan de los creados en la misma ejecución; si no los hay, de registros existentes. Genera solo en entornos de prueba.
