@@ -4,7 +4,7 @@ Showroom is an open-source application for Business Central that **fills the tab
 
 > **AI import is the core of Showroom.** Export a template and the instructions, let your AI coding assistant write realistic demo data for your extension from your source code, and import the result back into Business Central.
 
-**[User manual](docs/manual.md)**
+**[Website and download](https://castordafonte.github.io/en/showroom.html)** · **[User manual](docs/manual.md)**
 
 ---
 
